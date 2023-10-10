@@ -1,17 +1,24 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	3.10.0-1160.99.1.el7
 %define kpatch_ver	0.9.2
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2196588
+Source100: CVE-2023-32233-full2.patch
+#
+# https://bugzilla.redhat.com/2221747
+Source101: CVE-2023-35001.patch
+#
+# https://bugzilla.redhat.com/2225510
+Source102: CVE-2023-3609.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -146,5 +153,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Sep 26 2023 Yannick Cote <ycote@redhat.com> [1-1.el7]
+- kernel: net/sched: cls_u32 component reference counter leak if tcf_change_indev() fails [2225510] {CVE-2023-3609}
+- kernel: nf_tables: stack-out-of-bounds-read in nft_byteorder_eval() [2221747] {CVE-2023-35001}
+- kernel: netfilter: use-after-free in nf_tables when processing batch requests can lead to privilege escalation [2196588] {CVE-2023-32233}
+
 * Mon Aug 14 2023 Yannick Cote <ycote@redhat.com> [0-0.el7]
 - An empty patch to subscribe to kpatch stream for kernel-3.10.0-1160.99.1.el7 [2231880]
