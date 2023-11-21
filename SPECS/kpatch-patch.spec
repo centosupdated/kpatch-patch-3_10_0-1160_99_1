@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.99.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -19,6 +19,15 @@ Source101: CVE-2023-35001.patch
 #
 # https://bugzilla.redhat.com/2225510
 Source102: CVE-2023-3609.patch
+#
+# https://issues.redhat.com/browse/RHEL-9077
+Source103: CVE-2023-3611.patch
+#
+# https://issues.redhat.com/browse/RHEL-9208
+Source104: CVE-2023-3776.patch
+#
+# https://issues.redhat.com/browse/RHEL-9016
+Source105: CVE-2023-4128.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -153,6 +162,11 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Nov 13 2023 Yannick Cote <ycote@redhat.com> [1-2.el7]
+- kernel: net/sched: Use-after-free vulnerabilities in the net/sched classifiers: cls_fw, cls_u32 and cls_route [RHEL-9016] {CVE-2023-4128}
+- kernel: net/sched: cls_fw component can be exploited as result of failure in tcf_change_indev function [RHEL-9208] {CVE-2023-3776}
+- kernel: net/sched: sch_qfq component can be exploited if in qfq_change_agg function happens qfq_enqueue overhead [RHEL-9077] {CVE-2023-3611}
+
 * Tue Sep 26 2023 Yannick Cote <ycote@redhat.com> [1-1.el7]
 - kernel: net/sched: cls_u32 component reference counter leak if tcf_change_indev() fails [2225510] {CVE-2023-3609}
 - kernel: nf_tables: stack-out-of-bounds-read in nft_byteorder_eval() [2221747] {CVE-2023-35001}
