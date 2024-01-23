@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.99.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -28,6 +28,9 @@ Source104: CVE-2023-3776.patch
 #
 # https://issues.redhat.com/browse/RHEL-9016
 Source105: CVE-2023-4128.patch
+#
+# https://issues.redhat.com/browse/RHEL-8456
+Source106: CVE-2023-42753.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -162,6 +165,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Jan 05 2024 Yannick Cote <ycote@redhat.com> [1-3.el7]
+- kernel: netfilter: potential slab-out-of-bound access due to integer underflow [RHEL-8456] {CVE-2023-42753}
+
 * Mon Nov 13 2023 Yannick Cote <ycote@redhat.com> [1-2.el7]
 - kernel: net/sched: Use-after-free vulnerabilities in the net/sched classifiers: cls_fw, cls_u32 and cls_route [RHEL-9016] {CVE-2023-4128}
 - kernel: net/sched: cls_fw component can be exploited as result of failure in tcf_change_indev function [RHEL-9208] {CVE-2023-3776}
