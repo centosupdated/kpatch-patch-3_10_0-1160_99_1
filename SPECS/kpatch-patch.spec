@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.99.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		3
+%define rpm_rel		4
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -31,6 +31,18 @@ Source105: CVE-2023-4128.patch
 #
 # https://issues.redhat.com/browse/RHEL-8456
 Source106: CVE-2023-42753.patch
+#
+# https://issues.redhat.com/browse/RHEL-8831
+Source107: CVE-2022-42896.patch
+#
+# https://issues.redhat.com/browse/RHEL-12767
+Source108: CVE-2023-31436.patch
+#
+# https://issues.redhat.com/browse/RHEL-15213
+Source109: CVE-2023-45871.patch
+#
+# https://issues.redhat.com/browse/RHEL-14416
+Source110: CVE-2023-4921.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -165,6 +177,12 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Wed Mar 06 2024 Yannick Cote <ycote@redhat.com> [1-4.el7]
+- kernel: use-after-free in sch_qfq network scheduler [RHEL-14416] {CVE-2023-4921}
+- kernel: IGB driver inadequate buffer size for frames larger than MTU [RHEL-15213] {CVE-2023-45871}
+- kernel: out-of-bounds write in qfq_change_class function [RHEL-12767] {CVE-2023-31436}
+- kernel: use-after-free in l2cap_connect and l2cap_le_connect_req in net/bluetooth/l2cap_core.c [RHEL-8831] {CVE-2022-42896}
+
 * Fri Jan 05 2024 Yannick Cote <ycote@redhat.com> [1-3.el7]
 - kernel: netfilter: potential slab-out-of-bound access due to integer underflow [RHEL-8456] {CVE-2023-42753}
 
